@@ -317,7 +317,7 @@ Make sure you have installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/SafeWalk.git
+git clone https://github.com/YOUR_USERNAME/SafeWalk-2.0.git
 cd SafeWalk
 ```
 

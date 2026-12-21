@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account – SafeWalk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div>
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="9" fill="#F6D77A"/><rect x="14.5" y="14" width="3" height="14" rx="1.5" fill="#35592F"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#35592F"/><circle cx="16" cy="12" r="4" fill="#C95A0E"/></svg>SafeWalk</a>
+      <h2>Set up your safety circle.</h2>
+      <ul>
+        <li><i></i>Add the people who should hear from you in an emergency.</li>
+        <li><i></i>Choose a private codeword only you would say.</li>
+        <li><i></i>Save home so “take me home” is one tap.</li>
+      </ul>
+    </div>
+    <svg class="scene" viewBox="0 0 520 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="400" cy="70" r="46" fill="#F6D77A"/><circle cx="400" cy="70" r="68" fill="none" stroke="#F6D77A" stroke-opacity=".45" stroke-width="2"/>
+      <path d="M0 210 C90 150 170 170 260 150 S430 120 520 160 V300 H0Z" fill="#CFE3C2"/>
+      <path d="M0 250 C110 205 200 230 300 205 S450 190 520 215 V300 H0Z" fill="#B9D6AA"/>
+      <path d="M110 300 C150 260 330 270 300 230 S250 200 340 180" fill="none" stroke="#FBF6EC" stroke-width="40" stroke-linecap="round"/>
+      <path d="M110 300 C150 260 330 270 300 230 S250 200 340 180" fill="none" stroke="#C95A0E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <g><rect x="170" y="215" width="3" height="42" fill="#6B5B45"/><circle cx="171.5" cy="212" r="16" fill="#F6D77A" fill-opacity=".45"/><circle cx="171.5" cy="212" r="6" fill="#FFE9A3"/></g>
+      <g><rect x="318" y="180" width="3" height="40" fill="#6B5B45"/><circle cx="319.5" cy="177" r="16" fill="#F6D77A" fill-opacity=".45"/><circle cx="319.5" cy="177" r="6" fill="#FFE9A3"/></g>
+      <g><rect x="352" y="140" width="46" height="38" fill="#F7EBD0"/><polygon points="346,142 375,116 404,142" fill="#C95A0E"/><rect x="368" y="152" width="14" height="14" rx="2" fill="#F6D77A"/></g>
+      <g fill="#8DBB84"><circle cx="60" cy="205" r="22"/><circle cx="90" cy="215" r="16"/><circle cx="470" cy="180" r="20"/></g>
+      <g fill="#6B5B45"><rect x="58" y="222" width="4" height="22"/><rect x="468" y="196" width="4" height="22"/></g>
+    </svg>
+  </aside>
+  <main class="main">
+    <div class="wrap">
+      <div class="mobilebar"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="12" r="9" fill="#F6D77A"/><rect x="14.5" y="14" width="3" height="14" rx="1.5" fill="#35592F"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#35592F"/><circle cx="16" cy="12" r="4" fill="#C95A0E"/></svg>SafeWalk</a></div>
+      <div class="card fade">
+        <ol class="steps" id="steps" aria-label="Sign-up progress"><li class="on">Account</li><li>Contacts</li><li>Codeword</li><li>Places</li></ol>
+        <p class="stepname" id="stepname"></p>
+        <div id="banner" class="banner" role="alert"></div>
+
+        <section class="pane on" data-pane="0" aria-labelledby="h0">
+          <h1 id="h0">Create your account</h1><p class="lead">Your details stay on your SafeWalk server. Nothing is shared without your SOS.</p>
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" autocomplete="name" maxlength="80"><div class="err" id="name-err"></div></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" inputmode="email"><div class="err" id="email-err"></div></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98765 43210 or +44 7911 123456"><div class="hint">A 10-digit number is treated as Indian (+91). Use +country code for others.</div><div class="err" id="phone-err"></div></div>
+          <div class="grid2">
+            <div class="field"><label for="password">Password</label><div class="pw"><input id="password" type="password" autocomplete="new-password"><button type="button" data-togglepw data-for="password" aria-pressed="false">Show</button></div><div class="err" id="password-err"></div></div>
+            <div class="field"><label for="confirm">Confirm password</label><div class="pw"><input id="confirm" type="password" autocomplete="new-password"><button type="button" data-togglepw data-for="confirm" aria-pressed="false">Show</button></div><div class="err" id="confirm-err"></div></div>
+          </div>
+          <p class="hint" style="margin-top:-8px">At least 8 characters, with a letter and a number.</p>
+        </section>
+
+        <section class="pane" data-pane="1" aria-labelledby="h1">
+          <h1 id="h1">Emergency contacts</h1><p class="lead">These people receive your SOS with your location. Add at least one, up to five.</p>
+          <div id="contacts"></div><div class="err" id="contacts-err" style="margin-bottom:10px"></div>
+          <button type="button" class="btn ghost" id="addc">+ Add another contact</button>
+          <p class="fine">Tell your contacts they’re on your list. They will receive messages from SafeWalk or from your phone number.</p>
+        </section>
+
+        <section class="pane" data-pane="2" aria-labelledby="h2">
+          <h1 id="h2">Your emergency codeword</h1><p class="lead">A private word you can say out loud to start an SOS during a walk.</p>
+          <div class="note"><b>How your voice is handled.</b> SafeWalk stores only the <b>text</b> of your codeword, never a recording. Recording uses your browser’s speech recognition, and your browser will ask for microphone permission. In Chrome and Edge that service may process audio on the browser maker’s servers; SafeWalk’s own server never receives audio. You can change or delete the codeword any time in your account.</div>
+          <div class="cwbox">
+            <div id="cw-none"><p class="hint" style="margin:0 0 4px">Pick something unusual and easy to say, like “bluebird”. Avoid common words like “help”.</p></div>
+            <div id="cw-have" hidden><div class="lbl">Your codeword</div><div class="cwphrase" id="cw-phrase"></div><div class="dots" id="cw-dots"></div><div id="cw-variants" style="margin-top:10px"></div></div>
+            <div class="rec" id="rec-ui">
+              <button type="button" class="mic" id="mic" aria-label="Record your codeword"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+              <div><div id="mic-label" style="font-weight:600">Tap and say your codeword</div><div class="heard" id="heard" aria-live="polite"></div></div>
+            </div>
+            <div class="hint" id="nosr" hidden>Voice recording isn’t supported in this browser. Type your codeword below. (Chrome, Edge and Android Chrome support recording.)</div>
+            <div class="field" style="margin:14px 0 0"><label for="cw-lang">Recognition language</label><select id="cw-lang"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option><option value="bn-IN">বাংলা</option></select></div>
+            <div class="field" style="margin:14px 0 0"><label for="cw-type">Or type it <span class="opt">(fallback)</span></label><div class="pp-row"><input id="cw-type" type="text" maxlength="40" autocomplete="off" autocapitalize="off"><button type="button" class="btn ghost" id="cw-use">Use typed codeword</button></div></div>
+          </div>
+          <div class="err" id="codeword-err" style="margin-top:10px"></div>
+          <p class="hint">Record it 3 times for best results. Each time it’s heard slightly differently, SafeWalk learns that variation. <a href="#" id="cw-reset">Start over</a></p>
+        </section>
+
+        <section class="pane" data-pane="3" aria-labelledby="h3">
+          <h1 id="h3">Your places</h1><p class="lead">Save home so you can start a route with one tap. Office or college is optional.</p>
+          <div class="place"><div class="lbl">Home</div><div id="pp-home"></div><div class="err" id="home-err"></div></div>
+          <div class="place"><div class="lbl">Office or college <span class="opt">(optional)</span></div><div id="pp-office"></div><div class="err" id="office-err"></div></div>
+          <label class="chk"><input type="checkbox" id="terms"> <span>I understand SafeWalk’s safety scores are estimates, not guarantees, and I’ll call emergency services (112) in a real emergency.</span></label><div class="err" id="terms-err"></div>
+        </section>
+
+        <div class="nav"><button type="button" class="btn ghost" id="back" hidden>Back</button><button type="button" class="btn next" id="next">Continue</button></div>
+        <p class="foot">Already have an account? <a href="/login">Sign in</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/codeword-core.js"></script>
+<script src="/static/js/placepicker.js"></script>
+<script src="/static/js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeWalk – the safest way home</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/index.css">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="theme-color" content="#080B16">
+<link rel="stylesheet" href="/static/css/reports.css">
+<link rel="stylesheet" href="/static/css/safety.css">
+<link rel="stylesheet" href="/static/css/navigation.css">
+<link rel="stylesheet" href="/static/css/assistant.css">
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="grab" id="grab" role="button" tabindex="0" aria-label="Show or hide details"><i></i><span id="peek">Tap a start point on the map, then a destination.</span></div>
+  <div class="brand" style="justify-content:space-between"><span style="display:flex;gap:10px;align-items:center"><i></i>SafeWalk</span><span class="rt"><a id="acct" class="acct" href="/login" title="Sign in to save contacts and places">Sign in</a><select class="langsel" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select></span></div>
+  <div id="sky" aria-hidden="true"><div class="orb" id="orb"></div><div class="sk"></div></div>
+  <div><h1 data-i="h1">The fastest way home isn’t always the safest.</h1><p class="lead" data-i="lead">Real streets, scored by lighting, activity and open shops at the hour you walk.</p></div>
+  <div class="trip">
+    <div class="fld"><span class="dot">A</span><input id="from" type="search" autocomplete="off" data-ip="ph_from" aria-label="Start"><button id="loc" aria-label="Use my location" title="Use my location">◎</button><ul class="sug" id="sugA" role="listbox"></ul></div>
+    <div class="fld"><span class="dot b">B</span><input id="to" type="search" autocomplete="off" data-ip="ph_to" aria-label="Destination"><button id="swap" aria-label="Swap start and destination">⇅</button><ul class="sug" id="sugB" role="listbox"></ul></div>
+    <div id="quick" class="quick" role="group" aria-label="Saved places"></div>
+    <button id="dirbtn" type="button">Directions</button>
+  </div>
+  <div><div class="time"><label for="hour" data-i="time">Time you’re walking</label><b id="clock"></b></div><input id="hour" type="range" min="0" max="23.75" step="0.25" value="22"><div class="lg" style="margin-top:6px"><span data-i="night">Night</span><span data-i="day">Day</span><span data-i="night">Night</span></div></div>
+  <div><div class="time"><label for="w" data-i="prio">Route priority</label><b id="wv" style="font-size:15px"></b></div><input id="w" type="range" min="0" max="1" step="0.05" value="0.65"><div class="lg" style="margin-top:6px"><span data-i="fast">Fastest</span><span data-i="safest">Safest</span></div></div>
+  <div id="routes" aria-live="polite"></div>
+  <div class="verdict plain" id="verdict">Click a start point on the map, then a destination.</div>
+  <div><span class="cap">Street safety</span><div class="legend"></div><div class="lg"><span data-i="avoid">Avoid</span><span data-i="safe">Safe</span></div></div>
+  <label class="showreps"><input type="checkbox" id="showreps" checked><span>Show community reports on the map</span></label>
+  <button class="rep" id="rep" data-i="report">Report a street</button>
+  <button id="ward" data-i="ward">Ward report for authorities</button>
+  <p class="note" id="note">Scores are estimates from OpenStreetMap data and community reports. They are not a guarantee of safety. Trust your instincts and use official emergency numbers if you feel unsafe.</p>
+</aside>
+<main><div id="walk" role="status" aria-live="polite"><div class="now" id="wnow"></div><div class="then" id="wthen"></div><div class="row"><span class="pill" id="wpill"></span><span class="cap" id="wleft"></span><button id="wend" data-i="end">End walk</button></div><div class="row"><button id="wshare" data-i="share">Share my walk</button><button id="wsos" class="sos" data-i="sos">SOS</button></div><div class="row" id="gbar" style="display:none"><span class="cap" id="gtxt"></span><button id="gext" data-i="plus10">+10 min</button><button id="gsafe" data-i="imsafe">I’m safe</button></div></div><div id="map"></div><div id="load">Loading real streets…</div><div class="views" role="group"><button id="vmap" class="on" data-i="mapv">Map</button><button id="vsat" data-i="satv">Satellite</button></div><button id="sosfab" class="sosfab" aria-label="SOS">SOS</button></main>
+</div>
+<div id="hero"><button id="skip" data-i="skip">Skip intro</button><select class="langsel" style="position:absolute;top:18px;left:18px;z-index:2" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select><svg id="hs" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="hcopy"><div class="brand" style="justify-content:center"><i></i>SafeWalk</div><div class="hh" data-i="h1">The fastest way home isn’t always the safest.</div><p data-i="lead">Real streets, scored by lighting, activity and open shops at the hour you walk.</p><button class="go" id="enter" data-i="enter">Start walking safer</button></div></div>
+<div id="sosm" role="dialog" aria-modal="true" aria-labelledby="sost"><div class="sbox">
+<h2 id="sost" data-i="sostitle">Emergency help</h2>
+<a class="big call" href="tel:112" data-i="call112">Call 112</a>
+<div class="three"><a href="tel:100" data-i="pol">Police</a><a href="tel:1091" data-i="wom">Women helpline</a><a href="tel:108" data-i="amb">Ambulance</a></div>
+<h3 data-i="alertc">Alert my emergency contact</h3>
+<div id="clist"></div><div class="two"><input id="cname" data-ip="cname" autocomplete="name"><input id="cphone" type="tel" data-ip="cphone" autocomplete="tel"></div><button id="cadd" data-i="cadd">Add contact</button>
+<p id="locst" class="cap"></p>
+<div class="two"><a id="smsb" class="big" href="#" data-i="sendsms">Send SMS</a><a id="wab" class="big" href="#" target="_blank" rel="noopener" data-i="sendwa">WhatsApp</a></div>
+<button class="big" id="sosall" style="display:none" data-i="sosall">Alert all contacts now</button>
+<p class="cap" data-i="sosnote"></p><button id="sosx" data-i="close">Close</button></div></div>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/js/index.js"></script>
+<script src="/static/js/account-bridge.js"></script>
+<script src="/static/js/placepicker.js"></script>
+<script src="/static/js/report-form.js"></script>
+<script src="/static/js/reports.js"></script>
+<script src="/static/js/deviation.js"></script>
+<script src="/static/js/alerts.js"></script>
+<script src="/static/js/safety-monitor.js"></script>
+<script src="/static/js/offline.js"></script>
+<script src="/static/js/native-bridge.js"></script>
+<script src="/static/js/navigation.js"></script>
+<script src="/static/js/nearby.js"></script>
+<script src="/static/js/nav-ui.js"></script>
+<script src="/static/js/codeword-core.js"></script>
+<script src="/static/js/voice-logic.js"></script>
+<script src="/static/js/sos-flow.js"></script>
+<script src="/static/js/codeword-listener.js"></script>
+<script src="/static/js/assistant.js"></script>
+</body>
+</html>

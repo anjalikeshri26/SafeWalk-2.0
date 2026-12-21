@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in – SafeWalk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div>
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="9" fill="#F6D77A"/><rect x="14.5" y="14" width="3" height="14" rx="1.5" fill="#35592F"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#35592F"/><circle cx="16" cy="12" r="4" fill="#C95A0E"/></svg>SafeWalk</a>
+      <h2>Walk home the safer way.</h2>
+      <ul>
+        <li><i></i>Routes scored by lighting, footfall and open shops at the hour you walk.</li>
+        <li><i></i>Guardian tells your people if you haven’t arrived.</li>
+        <li><i></i>One private codeword calls for help, hands-free.</li>
+      </ul>
+    </div>
+    <svg class="scene" viewBox="0 0 520 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="400" cy="70" r="46" fill="#F6D77A"/><circle cx="400" cy="70" r="68" fill="none" stroke="#F6D77A" stroke-opacity=".45" stroke-width="2"/>
+      <path d="M0 210 C90 150 170 170 260 150 S430 120 520 160 V300 H0Z" fill="#CFE3C2"/>
+      <path d="M0 250 C110 205 200 230 300 205 S450 190 520 215 V300 H0Z" fill="#B9D6AA"/>
+      <path d="M110 300 C150 260 330 270 300 230 S250 200 340 180" fill="none" stroke="#FBF6EC" stroke-width="40" stroke-linecap="round"/>
+      <path d="M110 300 C150 260 330 270 300 230 S250 200 340 180" fill="none" stroke="#C95A0E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <g><rect x="170" y="215" width="3" height="42" fill="#6B5B45"/><circle cx="171.5" cy="212" r="16" fill="#F6D77A" fill-opacity=".45"/><circle cx="171.5" cy="212" r="6" fill="#FFE9A3"/></g>
+      <g><rect x="318" y="180" width="3" height="40" fill="#6B5B45"/><circle cx="319.5" cy="177" r="16" fill="#F6D77A" fill-opacity=".45"/><circle cx="319.5" cy="177" r="6" fill="#FFE9A3"/></g>
+      <g><rect x="352" y="140" width="46" height="38" fill="#F7EBD0"/><polygon points="346,142 375,116 404,142" fill="#C95A0E"/><rect x="368" y="152" width="14" height="14" rx="2" fill="#F6D77A"/></g>
+      <g fill="#8DBB84"><circle cx="60" cy="205" r="22"/><circle cx="90" cy="215" r="16"/><circle cx="470" cy="180" r="20"/></g>
+      <g fill="#6B5B45"><rect x="58" y="222" width="4" height="22"/><rect x="468" y="196" width="4" height="22"/></g>
+    </svg>
+  </aside>
+  <main class="main">
+    <div class="wrap">
+      <div class="mobilebar"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><circle cx="16" cy="12" r="9" fill="#F6D77A"/><rect x="14.5" y="14" width="3" height="14" rx="1.5" fill="#35592F"/><rect x="9" y="27" width="14" height="3" rx="1.5" fill="#35592F"/><circle cx="16" cy="12" r="4" fill="#C95A0E"/></svg>SafeWalk</a></div>
+      <section class="card fade" id="v-login" aria-labelledby="h-login">
+        <h1 id="h-login">Welcome back</h1>
+        <p class="lead">Sign in to reach your contacts, saved places and settings.</p>
+        <div id="b-login" class="banner" role="alert"></div>
+        <form id="f-login" novalidate>
+          <div class="field"><label for="l-email">Email address</label><input id="l-email" type="email" autocomplete="email" inputmode="email" required><div class="err" id="l-email-err"></div></div>
+          <div class="field"><label for="l-pw">Password</label><div class="pw"><input id="l-pw" type="password" autocomplete="current-password" required><button type="button" data-togglepw data-for="l-pw" aria-pressed="false">Show</button></div><div class="err" id="l-pw-err"></div></div>
+          <div class="row"><label class="chk"><input type="checkbox" id="l-remember" checked> Remember me</label><a href="#" id="go-forgot">Forgot password?</a></div>
+          <button class="btn block" id="l-go" type="submit">Sign in</button>
+        </form>
+        <p class="foot">New to SafeWalk? <a href="/register">Create an account</a></p>
+        <p class="fine"><a href="/" style="font-weight:500">Continue without an account</a> to try the route planner. Without an account, contacts stay on this device only.</p>
+      </section>
+      <section class="card fade" id="v-forgot" hidden aria-labelledby="h-forgot">
+        <h1 id="h-forgot">Reset your password</h1>
+        <p class="lead">Enter your email and we’ll send a link that works for one hour.</p>
+        <div id="b-forgot" class="banner" role="alert"></div>
+        <form id="f-forgot" novalidate>
+          <div class="field"><label for="f-email">Email address</label><input id="f-email" type="email" autocomplete="email" required><div class="err" id="f-email-err"></div></div>
+          <button class="btn block" id="f-go" type="submit">Send reset link</button>
+        </form>
+        <p class="foot"><a href="#" id="back-login">Back to sign in</a></p>
+      </section>
+      <section class="card fade" id="v-reset" hidden aria-labelledby="h-reset">
+        <h1 id="h-reset">Choose a new password</h1>
+        <p class="lead">Use at least 8 characters with a letter and a number.</p>
+        <div id="b-reset" class="banner" role="alert"></div>
+        <form id="f-reset" novalidate>
+          <div class="field"><label for="r-pw">New password</label><div class="pw"><input id="r-pw" type="password" autocomplete="new-password" required><button type="button" data-togglepw data-for="r-pw" aria-pressed="false">Show</button></div><div class="err" id="r-pw-err"></div></div>
+          <button class="btn block" id="r-go" type="submit">Save new password</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Street Lighting and Safety Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/report.css"></head><body>
+<main class="doc"><h1 id="title">Street lighting and safety report</h1><p class="sub" id="sub">Loading…</p>
+<div class="tiles" id="tiles"></div><h2>Streets that need attention first</h2><div style="overflow-x:auto"><table><thead><tr><th>Street</th><th>Length</th><th>Safety score</th><th>Weakest stretch</th><th>Community reports</th><th>Priority</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>How this was calculated</h2><p class="note" style="margin-top:0">Each street segment is scored 0 to 100 from lighting (OpenStreetMap lit tags and mapped street lamps, otherwise an estimate from street type), foot traffic and nearby open shops, adjusted for the hour shown above. Community reports adjust a street’s score: a single report has 35% strength and counts fully once three different people agree, each person counts once per street, and reports fade with a 45-day half-life. Streets under 120 m and unnamed lanes are not listed. Scores are estimates, not field measurements, and should be confirmed on site before action.</p>
+<p class="note">Map data © OpenStreetMap contributors (ODbL).</p><button onclick="print()">Print or save as PDF</button></main>
+<script src="/static/js/report.js"></script></body></html>

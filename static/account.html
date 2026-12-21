@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account – SafeWalk</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/account.css">
+<link rel="stylesheet" href="/static/css/reports.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><i></i>SafeWalk</a><span class="sp"></span><a class="back" href="/">← Back to map</a></header>
+<div class="layout">
+  <nav class="tabs" id="tabs" aria-label="Account sections">
+    <button data-t="profile" class="on">Profile</button><button data-t="contacts">Emergency contacts</button><button data-t="places">Saved places</button><button data-t="reports">My reports</button><button data-t="alerts">Alerts &amp; audio</button><button data-t="journeys">Journeys</button><button data-t="codeword">Codeword</button><button data-t="handsfree">Hands-free SOS</button><button data-t="soshist">SOS history</button><button data-t="privacy">Privacy &amp; account</button>
+  </nav>
+  <main id="main" aria-live="polite"><p class="cap">Loading your account…</p></main>
+</div>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/js/codeword-core.js"></script>
+<script src="/static/js/placepicker.js"></script>
+<script src="/static/js/report-form.js"></script>
+<script src="/static/js/offline.js"></script>
+<script src="/static/js/alerts.js"></script>
+<script src="/static/js/voice-logic.js"></script>
+<script src="/static/js/account.js"></script>
+</body>
+</html>

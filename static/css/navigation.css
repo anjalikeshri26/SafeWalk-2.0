@@ -1,0 +1,28 @@
+/* Turn-by-turn panel, directions sheet, nearby-help sheet and saved-place chips. Same dark palette as the app. */
+#navcard{display:grid;gap:8px;margin:-2px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line,#232B47)}
+#navcard .nv-main{display:flex;gap:14px;align-items:center}
+#navcard .nv-ic{flex:none;width:58px;height:58px;border-radius:16px;background:var(--gold,#FFD27A);color:#241a00;display:grid;place-items:center}
+#navcard .nv-ic svg{width:34px;height:34px;transition:transform .25s}
+#navcard.off .nv-ic{background:var(--rose,#FF3B6B);color:#fff}
+#navcard .nv-tx{flex:1;min-width:0}#navcard .nv-t{font:800 20px/1.15 Syne,'DM Sans',sans-serif;overflow-wrap:anywhere}#navcard .nv-s{color:var(--mute,#8A93B2);font-size:14px}
+#navcard .nv-bt{display:grid;gap:6px}
+#navcard button,.sheet button,.quick button{font:inherit;cursor:pointer;border:1px solid var(--line,#232B47);background:transparent;color:var(--ink,#EEF1FA);border-radius:12px;padding:7px 12px;font-size:13px}
+#navcard button:hover,.sheet button:hover,.quick button:hover{border-color:var(--gold,#FFD27A)}
+#navcard button:focus-visible,.sheet button:focus-visible,.quick button:focus-visible{outline:3px solid var(--gold,#FFD27A);outline-offset:2px}
+#navcard .nv-meta{font-size:13px;color:var(--mute,#8A93B2)}#navcard .nv-meta b{color:var(--ink,#EEF1FA)}
+#navcard .nv-help{text-align:left;width:100%;color:var(--ink,#EEF1FA)}
+.sheet{position:absolute;z-index:1700;left:16px;right:16px;bottom:16px;max-width:560px;max-height:62%;overflow:auto;background:var(--panel,#0F1426);border:1px solid var(--gold,#FFD27A);border-radius:20px;padding:16px 18px;box-shadow:0 14px 48px #000c;display:none;font:400 14px/1.45 'DM Sans',system-ui,sans-serif;color:var(--ink,#EEF1FA)}
+.sheet.on{display:block}.sheet h3{font:800 18px Syne,'DM Sans',sans-serif;margin:0 0 4px}.sheet .cap{color:var(--mute,#8A93B2);font-size:12.5px}
+.sheet .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.sheet .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.sheet .tabs button.on{background:var(--gold,#FFD27A);color:#241a00;border-color:var(--gold,#FFD27A);font-weight:700}
+.sheet .it{border:1px solid var(--line,#232B47);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:grid;gap:4px}
+.sheet .it b{font-size:15px}.sheet .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sheet a.call{display:inline-block;border:1px solid var(--line,#232B47);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--ink,#EEF1FA);text-decoration:none}
+.sheet button.go,.sheet a.go{background:var(--gold,#FFD27A);border-color:var(--gold,#FFD27A);color:#241a00;font-weight:700}
+.sheet .st{display:flex;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line,#232B47);cursor:pointer}
+.sheet .st:last-child{border:0}.sheet .st svg{flex:none;width:26px;height:26px;color:var(--gold,#FFD27A)}.sheet .st .d{margin-left:auto;color:var(--mute,#8A93B2);white-space:nowrap}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.quick button{border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick button.def{border-color:var(--gold,#FFD27A)}.quick .hint{font-size:12.5px;color:var(--mute,#8A93B2)}.quick .hint a{color:var(--gold,#FFD27A)}
+#dirbtn{display:none;margin-top:10px}#dirbtn.on{display:inline-block}
+@media(max-width:900px){.sheet{bottom:100px}}
+@media(prefers-reduced-motion:reduce){#navcard .nv-ic svg{transition:none}}

@@ -1,0 +1,15 @@
+/* Live safety alerts (route deviation, unsafe area) shown over the map during a walk. */
+#swbanner{position:absolute;z-index:1600;left:16px;right:96px;bottom:24px;max-width:640px;margin:0 auto;background:var(--panel,#0F1426);color:var(--ink,#EEF1FA);border:2px solid var(--rose,#FF3B6B);border-radius:20px;padding:16px 18px;box-shadow:0 14px 48px #000c;display:none;font:400 15px/1.45 'DM Sans',system-ui,sans-serif}
+#swbanner.on{display:block;animation:swin .25s ease both}
+#swbanner.warn{border-color:var(--gold,#FFD27A)}
+#swbanner.danger.pulse{animation:swin .25s ease both,swpulse 1.6s ease-in-out 3}
+#swbanner .t{font:800 18px Syne,'DM Sans',sans-serif;margin-bottom:2px}#swbanner .d{color:var(--mute,#8A93B2);margin-bottom:10px}
+#swbanner .acts{display:flex;gap:8px;flex-wrap:wrap}
+#swbanner button{font:inherit;cursor:pointer;border:1px solid var(--line,#232B47);background:transparent;color:inherit;border-radius:12px;padding:9px 14px}
+#swbanner button.go{background:var(--gold,#FFD27A);border-color:var(--gold,#FFD27A);color:#241a00;font-weight:700}
+#swbanner button:focus-visible{outline:3px solid var(--gold,#FFD27A);outline-offset:2px}
+#walk #wsimrow{display:none}#walk.sim #wsimrow{display:flex}
+@keyframes swin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes swpulse{0%,100%{box-shadow:0 14px 48px #000c}50%{box-shadow:0 0 0 8px #FF3B6B55,0 14px 48px #000c}}
+@media(max-width:900px){#swbanner{right:16px;bottom:200px}}
+@media(prefers-reduced-motion:reduce){#swbanner.on,#swbanner.danger.pulse{animation:none}}
